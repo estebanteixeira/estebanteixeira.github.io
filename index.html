@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Débloquer le lien</title>
+<style>
+  body { background:#111; color:#fff; font-family:Arial,sans-serif; text-align:center; padding:25px; }
+  .box { max-width:430px; margin:auto; background:#1c1c1c; border-radius:14px; padding:25px; }
+  button { background:#e62117; color:#fff; border:none; border-radius:8px; padding:14px 18px; font-size:17px; margin-top:14px; width:100%; }
+  button:disabled { background:#555; }
+  .hidden { display:none; }
+  a.final { color:#4da3ff; word-break:break-all; font-size:18px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>Débloque ton lien</h2>
+  <p>Soutiens-moi en suivant les 3 étapes, ça m'aide beaucoup !</p>
+
+  <button id="b1" onclick="go(1)">Étape 1 : S'abonner à ma chaîne</button>
+  <button id="b2" disabled onclick="go(2)">Étape 2 : Liker la vidéo</button>
+  <button id="b3" disabled onclick="go(3)">Étape 3 : Commenter la vidéo</button>
+
+  <div id="final" class="hidden">
+    <h3>Voilà ton lien :</h3>
+    <a class="final" href="LIEN_FINAL" target="_blank">LIEN_FINAL</a>
+  </div>
+</div>
+
+<script>
+  var CHAINE = "https://www.youtube.com/@PP-_-matiloo";
+  var VIDEO = "https://youtu.be/aDL3quRohf8?is=gUhLzcmFUVKSWezZ";
+
+  function go(n) {
+    window.open(n === 1 ? CHAINE : VIDEO, "_blank");
+    var b = document.getElementById("b" + n);
+    b.disabled = true;
+    var t = 8;
+    b.textContent = "Patiente " + t + "s...";
+    var timer = setInterval(function () {
+      t--;
+      if (t > 0) {
+        b.textContent = "Patiente " + t + "s...";
+        return;
+      }
+      clearInterval(timer);
+      b.textContent = "✓ Étape " + n + " terminée";
+      if (n < 3) {
+        document.getElementById("b" + (n + 1)).disabled = false;
+      } else {
+        document.getElementById("final").classList.remove("hidden");
+      }
+    }, 1000);
+  }
+</script>
+</body>
+</html>
